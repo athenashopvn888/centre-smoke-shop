@@ -29,6 +29,7 @@ const setbPhotos: Readonly<Record<string, string>> = {
   "flower:336:super-mario": "/menu-photos/336-08e0bfe2.webp",
   "flower:366:pink-escobar": "/menu-photos/366-b4b1a2e3.webp",
   "flower:403:pink-diesel": "/menu-photos/403-932ddac0.webp",
+  "flower:429:pink-bazooka": "/menu-photos/404-10d46b90.webp",
   "flower:404:reaper-death-pink": "/menu-photos/404-10d46b90.webp",
   "flower:418:strawberry-coughs": "/menu-photos/418-27029518.webp",
   "flower:428:pink-skywalker": "/menu-photos/428-270c48f3.webp",
