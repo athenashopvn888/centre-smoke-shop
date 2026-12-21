@@ -47,3 +47,10 @@ test("SETB photos fill only verified identities without replacing a POS photo", 
   const mars = { ...item, sku: "921", name: "Mars Rockets - Double Infused Prerolls" };
   assert.match(mapMenu({ ...menu, items: [mars] }).items[0].image, /^\/menu-photos\/921-/);
 });
+
+test("use the approved local image for Pink Bazooka only on the confirmed identity", () => {
+  const product = { ...pack, sku: "429-5g", name: "Pink Bazooka", category: "PREMIUM" };
+  const image = (name) => mapMenu({ ...menu, items: [{ ...product, name }] }).flowers[0].image;
+  assert.equal(image("Pink Bazooka"), "/menu-photos/404-10d46b90.webp");
+  assert.equal(image("Another strain"), "/menu-product.svg");
+});
