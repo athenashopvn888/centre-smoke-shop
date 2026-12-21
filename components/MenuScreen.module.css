@@ -1,0 +1,18 @@
+.board { position: fixed; inset: 0; z-index: 100; padding: 2vh 2.8vw; background: #032d20; color: white; display: grid; grid-template-rows: 11vh 1fr 6vh; font-variant-numeric: tabular-nums; }
+.board header, .board footer, .board article, .board aside { display: flex; align-items: center; justify-content: space-between; gap: 1vw; }
+.board header { border-bottom: 2px solid #b1e94f; font-size: 2.2vw; }
+.board h1 { color: #c3f96c; margin: 0; font-size: 2.6vw; }
+.board header span, .board footer { color: #c3f96c; font-size: 1.3vw; }
+.board section { padding: 1.4vh 0; display: grid; grid-auto-flow: column; grid-template: repeat(7, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: .7vh 1vw; }
+.board article { border-radius: .6vw; padding: 0 1vw; background: #0a422f; }
+.board small { display: block; font-size: .94vw; font-weight: 700; line-height: 1.25; color: #bbec81; text-transform: uppercase; letter-spacing: .05em; }
+.board h2 { color: white; margin: 0; font: 750 1.24vw/1.17 system-ui; overflow-wrap: anywhere; }
+.board aside { text-align: right; font-size: 1.5vw; gap: .8vw; line-height: 1.2; }
+.board footer { border-top: 1px solid #578267; }
+@media (orientation: portrait) {
+  .board { grid-template-rows: 8vh 1fr 5vh; }
+  .board section { grid-template: repeat(14,minmax(0,1fr)) / 1fr; gap: .25vh; }
+  .board h2, .board aside { font-size: 2.65vw; }
+  .board small, .board footer, .board header span { font-size: 2vw; }
+  .board header, .board h1 { font-size: 4vw; }
+}

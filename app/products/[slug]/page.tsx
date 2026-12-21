@@ -3,17 +3,17 @@ import { notFound, redirect } from "next/navigation";
 import { PackPrices, ProductArt } from "@/components/Catalog";
 import { CatalogNotice } from "@/components/CatalogPage";
 import { categoryName, tierName } from "@/lib/catalog";
-import { controlledProduct, snapshot, visibleProducts } from "@/lib/menu-snapshot";
+import { controlledProduct, menuForSurface, visibleProducts } from "@/lib/menu-snapshot";
 import { getCigaretteDecision } from "@/lib/cigarette-control";
 import { meta, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 async function getVisibleProduct(slug: string) {
-  const product = snapshot.products.find((item) => item.slug === slug);
+  const product = (await menuForSurface(true)).products.find((item) => item.slug === slug);
   if (!product) notFound();
   const { webOn } = await getCigaretteDecision();
   if (!webOn && controlledProduct(product)) redirect("/nicotine-vape");
-  return visibleProducts(webOn).find((item) => item.slug === slug) ?? product;
+  return (await visibleProducts(webOn)).find((item) => item.slug === slug) ?? product;
 }
 
 export async function generateMetadata({ params }: Props) {

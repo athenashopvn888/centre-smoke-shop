@@ -20,7 +20,7 @@ export function PackPrices({ product, detailed = false }: { product: Product; de
   if (!product.prices.length) return <p>Price on request</p>;
   const topTier = product.category === "flower" && topTiers.has(product.tier);
   return (
-    <dl className="pack-prices" aria-label="Reference pricing">
+    <dl className="pack-prices" aria-label="In-store pricing">
       {product.prices.map((price) => {
         const label = topTier && price.label === "5g" ? "6g" : price.label;
         const grams = product.category === "flower" ? Number.parseInt(label, 10) : 0;

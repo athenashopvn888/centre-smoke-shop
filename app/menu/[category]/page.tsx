@@ -16,7 +16,7 @@ async function checkCategory(category: string) {
 export async function generateMetadata({ params }: Props) {
   const { category } = await params;
   const row = await checkCategory(category);
-  return meta(row.name, `Browse ${row.name.toLowerCase()} in the Centre Smoke reference menu.`, `/menu/${row.slug}`);
+  return meta(row.name, `Browse ${row.name.toLowerCase()} in the Centre Smoke menu.`, `/menu/${row.slug}`);
 }
 
 export default async function CategoryPage({ params }: Props) {
