@@ -1,7 +1,14 @@
-import { SITE, meta } from "@/lib/site";
+import { meta } from "@/lib/site";
+import { getCigaretteDecision } from "@/lib/cigarette-control";
+import { menuForSurface } from "@/lib/menu-snapshot";
+import { MenuScreen } from "@/components/MenuScreen";
 
-export const metadata = meta("Store Screen", "Centre Smoke Vape Shop branded store screen.", "/tv");
+export const metadata = meta("Store Screen", "Centre Smoke Vape Shop in-store menu.", "/tv");
 
-export default function TvPage() {
-  return <main id="main" className="tv-screen"><div><div className="tv-mark">C</div><p>Smoke · Vape · Accessories</p><h1>Centre Smoke</h1><p>{SITE.address} · {SITE.phone}</p></div></main>;
+export default async function Board() {
+  const { tvOn } = await getCigaretteDecision();
+  const { products } = await menuForSurface(tvOn);
+  const rows = products.filter(item => item.category === "flower");
+  rows.sort((a, b) => (a.tier || a.category).localeCompare(b.tier || b.category) || a.name.localeCompare(b.name));
+  return <MenuScreen products={rows} flower={true} />;
 }

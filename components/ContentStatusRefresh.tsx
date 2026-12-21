@@ -10,6 +10,7 @@ export function ContentStatusRefresh({ webOn, tvOn }: { webOn: boolean; tvOn: bo
     let pending = false;
     async function check() {
       if (pending || document.hidden) return;
+      if (/^\/(?:tv2?|menu|products|aa|aaa|exotic|premium|budget)(?:\/|$)/.test(location.pathname)) { router.refresh(); return; }
       pending = true;
       try {
         const result = await fetch("/api/content-status", { cache: "no-store", signal: controller.signal });

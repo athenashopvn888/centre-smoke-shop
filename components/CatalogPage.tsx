@@ -2,17 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Catalog } from "@/components/Catalog";
 import { CATEGORIES, TIERS } from "@/lib/catalog";
-import { sourceDate, visibleProducts } from "@/lib/menu-snapshot";
+import { visibleProducts } from "@/lib/menu-snapshot";
 import { getCigaretteDecision } from "@/lib/cigarette-control";
 import { SITE } from "@/lib/site";
 
 export function CatalogNotice() {
-  return <p className="catalog-notice"><strong>Reference menu · {sourceDate}</strong><span>Listed prices are in CAD. Call <a href={SITE.tel}>{SITE.phone}</a> to confirm current stock and prices at Centre Smoke.</span></p>;
+  return <p className="catalog-notice"><strong>In-store menu</strong><span>Listed prices are in CAD. Call <a href={SITE.tel}>{SITE.phone}</a> to confirm current stock and prices at Centre Smoke.</span></p>;
 }
 
 export async function CatalogPage({ title, category, tier }: { title: string; category?: string; tier?: string }) {
   const { webOn } = await getCigaretteDecision();
-  const products = visibleProducts(webOn).filter((item) => (!category || item.category === category) && (!tier || item.tier === tier));
+  const products = (await visibleProducts(webOn)).filter((item) => (!category || item.category === category) && (!tier || item.tier === tier));
   const menu = !category && !tier;
   return (
     <main id="main" className="shell catalog-shell">
