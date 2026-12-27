@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { AgeGate } from "@/components/AgeGate";
 import { Footer, Header } from "@/components/SiteChrome";
+import { SixRedLeafTopBanner } from "@/components/SixRedLeafTopBanner";
 import { SITE } from "@/lib/site";
 import { getCigaretteDecision } from "@/lib/cigarette-control";
 import { ContentStatusRefresh } from "@/components/ContentStatusRefresh";
@@ -25,6 +26,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         <AgeGate />
         <Header showCigarettes={webOn} />
+        <SixRedLeafTopBanner />
         <ContentStatusRefresh webOn={webOn} tvOn={tvOn} />
         {children}
         <Footer />
