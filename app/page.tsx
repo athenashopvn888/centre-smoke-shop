@@ -52,6 +52,9 @@ export default function Home() {
             <Image src="/brand/category-banner.webp" alt="" width={1536} height={512} sizes="100vw" />
           </Link>
           <CategoryGrid />
+          <p className="home-native-link">
+            <Link className="text-link" href="/native-cigarettes-centre-st">Native cigarette packs and cartons at {SITE.address} →</Link>
+          </p>
         </div>
       </section>
 

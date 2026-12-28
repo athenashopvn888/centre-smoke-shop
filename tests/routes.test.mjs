@@ -10,7 +10,8 @@ const routes = [
   "app/delivery/page.tsx", "app/faq/page.tsx", "app/guides/page.tsx",
   "app/guides/vape-shopping-basics/page.tsx", "app/resources/page.tsx",
   "app/resources/first-visit/page.tsx", "app/tv/page.tsx", "app/tv2/page.tsx",
-  "app/privacy/page.tsx", "app/accessibility/page.tsx"
+  "app/privacy/page.tsx", "app/accessibility/page.tsx",
+  "app/native-cigarettes-centre-st/page.tsx"
 ];
 
 test("required route family exists", async () => {

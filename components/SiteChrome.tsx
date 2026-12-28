@@ -47,6 +47,7 @@ export function Footer() {
         <div>
           <h2>Explore</h2>
           <Link href="/menu">Menu status</Link>
+          <Link href="/native-cigarettes-centre-st">Native cigarettes</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/resources">Resources</Link>
