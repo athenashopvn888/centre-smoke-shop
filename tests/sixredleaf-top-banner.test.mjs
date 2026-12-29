@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
+import { parseSixRedLeafBannerConfig } from "../components/useSixRedLeafBannerConfig.ts";
 
 const root = process.cwd();
 
@@ -31,5 +32,29 @@ test("SixRedLeaf banner stays wired to the fleet config switch and default deliv
   assert.match(bannerConfig, /cache: "no-store"/);
   assert.match(bannerConfig, /headers: \{ apikey: CONFIG_KEY \}/);
   assert.match(bannerConfig, /setTimeout\(\(\) => controller\.abort\(\), 4000\)/);
-  assert.match(bannerConfig, /visible: true/);
+  assert.match(bannerConfig, /visible: false/);
+  assert.match(bannerConfig, /record\.enabled !== true/);
+  assert.doesNotMatch(bannerConfig, /visible: true,\s*\n\s*href: DEFAULT_HREF/);
+  assert.doesNotMatch(bannerConfig, /row\.enabled !== false/);
+});
+
+test("SixRedLeaf banner stays hidden unless the fleet config explicitly enables this store", () => {
+  assert.equal(parseSixRedLeafBannerConfig(null).visible, false);
+  assert.equal(parseSixRedLeafBannerConfig([]).visible, false);
+  assert.equal(parseSixRedLeafBannerConfig([{ enabled: false }]).visible, false);
+  assert.equal(parseSixRedLeafBannerConfig([{ enabled: "true" }]).visible, false);
+  assert.equal(parseSixRedLeafBannerConfig([{ href: "https://sixredleaf.com/delivery" }]).visible, false);
+  assert.equal(parseSixRedLeafBannerConfig([{ enabled: true, disabled_stores: "CSS" }]).visible, false);
+  assert.equal(parseSixRedLeafBannerConfig([{ enabled: true, disabled_stores: ["css01"] }]).visible, false);
+
+  const enabled = parseSixRedLeafBannerConfig([{
+    enabled: true,
+    href: " https://example.com/srl ",
+    desktop_image: " https://cdn.example/desktop.webp ",
+    mobile_image: " https://cdn.example/mobile.webp "
+  }]);
+  assert.equal(enabled.visible, true);
+  assert.equal(enabled.href, "https://example.com/srl");
+  assert.equal(enabled.desktopImage, "https://cdn.example/desktop.webp");
+  assert.equal(enabled.mobileImage, "https://cdn.example/mobile.webp");
 });
