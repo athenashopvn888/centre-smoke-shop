@@ -4,18 +4,20 @@ import { useEffect, useState } from "react";
 import { categoryName, money, type Product } from "@/lib/catalog";
 import styles from "./MenuScreen.module.css";
 
-export function MenuScreen({ products, flower }: { products: Product[]; flower: boolean }) {
+export function MenuScreen({ products, flower, sideCard }: { sideCard?: React.ReactNode; products: Product[]; flower: boolean }) {
   const [tick, advance] = useState(0);
   useEffect(() => {
     const interval = setInterval(() => advance(n => n + 1), 12000);
     return () => clearInterval(interval);
   }, []);
-  const pages = Math.max(1, Math.ceil(products.length / 14));
+  const capacity = sideCard ? 7 : 14;
+  const pages = Math.max(1, Math.ceil(products.length / capacity));
   const page = tick % pages;
-  const slice = products.slice(page * 14, page * 14 + 14);
+  const slice = products.slice(page * capacity, page * capacity + capacity);
   return <main className={styles.board} id="main">
     <header><strong>Centre Smoke</strong><h1>{flower ? "Flower" : "Shop menu"}</h1><span>{page + 1} / {pages}</span></header>
-    <section>
+    <section style={sideCard ? {gridTemplateColumns:"1fr 1fr"} : undefined}>
+      {sideCard && <div style={{gridArea:"1 / 2 / -1 / 3",alignSelf:"center",width:"100%",aspectRatio:"1.45",maxHeight:"100%"}}>{sideCard}</div>}
       {slice.map(item => <article key={item.slug}>
         <div><small>{item.tier || categoryName(item.category)}</small><h2>{item.name}</h2></div>
         <aside>{item.prices.map(price => <strong key={price.label}>
