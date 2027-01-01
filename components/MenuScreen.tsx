@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { categoryName, money, type Product } from "@/lib/catalog";
 import styles from "./MenuScreen.module.css";
 
 export function MenuScreen({ products, flower, sideCard }: { sideCard?: React.ReactNode; products: Product[]; flower: boolean }) {
+  const router = useRouter();
+  useEffect(() => {
+    if (flower) return;
+    // Re-read the store TV schedule and POS stock without resetting pagination.
+    const refresh = window.setInterval(() => router.refresh(), 60_000);
+    return () => window.clearInterval(refresh);
+  }, [flower, router]);
+
   const [tick, advance] = useState(0);
   useEffect(() => {
     const interval = setInterval(() => advance(n => n + 1), 12000);
